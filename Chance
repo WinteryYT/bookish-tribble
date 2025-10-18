@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chance's Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  /* General Styles */
+  * {margin:0; padding:0; box-sizing:border-box; cursor: url('https://cdn-icons-png.flaticon.com/512/32/32195.png'), auto;}
+  body {font-family: 'Roboto', sans-serif; color: #fff; overflow-x:hidden;}
+  header {position: fixed; width:100%; top:0; left:0; background: rgba(0,0,128,0.8); display:flex; justify-content:center; z-index:100; padding:10px 0; backdrop-filter: blur(10px);}
+  header nav button {margin:0 10px; padding:10px 20px; background: linear-gradient(45deg, #3399ff, #0047ab); border:none; border-radius:5px; color:#fff; font-weight:bold; cursor:pointer; transition: 0.3s;}
+  header nav button:hover {background: linear-gradient(45deg, #66b2ff, #0073e6); transform:scale(1.1); box-shadow: 0 0 15px #00ffff;}
+  section {min-height:100vh; padding:100px 20px 50px; text-align:center; position:relative; background: linear-gradient(120deg, rgba(0,71,171,0.9), rgba(51,153,255,0.9)); background-size: cover; background-blend-mode: overlay;}
+  h1 {margin-bottom:20px; font-size:3em; text-shadow: 2px 2px 20px rgba(0,0,0,0.7); background: linear-gradient(90deg, #00c3ff, #0047ab); -webkit-background-clip: text; -webkit-text-fill-color: transparent; transition: 0.5s;}
+  h1:hover {text-shadow: 0 0 25px #00ffff; transform: scale(1.05);}
+  p {font-size:1.2em; margin-top:10px; animation: fadeIn 2s ease forwards; text-shadow: 0 0 5px #00c3ff;}
+  @keyframes fadeIn {from {opacity:0; transform: translateY(20px);} to {opacity:1; transform: translateY(0);}}
+  .info-box {background: rgba(0,0,128,0.7); padding:20px; border-radius:15px; display:inline-block; margin-top:20px; box-shadow: 0 0 20px #00c3ff;}
+  .info-box p {margin:5px 0; font-weight:bold;}
+  .product-gallery {display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:20px; margin-top:40px;}
+  .product {background: rgba(255,255,255,0.1); padding:20px; border-radius:15px; transition: transform 0.3s, box-shadow 0.3s, background 0.5s;}
+  .product:hover {transform: scale(1.08); box-shadow: 0 0 50px #00c3ff; background: rgba(255,255,255,0.2);}
+  .product img {width:100%; border-radius:10px; filter: drop-shadow(0 0 15px #00c3ff);}
+  .product button {margin-top:10px; padding:10px 15px; border:none; background: linear-gradient(45deg, #00c853, #009e40); color:#fff; border-radius:5px; cursor:pointer; font-weight:bold; transition: 0.3s;}
+  .product button:hover {background: linear-gradient(45deg, #33ff77, #00b44f); transform: scale(1.05); box-shadow: 0 0 15px #00ffff;}
+  .search-bar {margin:20px 0; padding:10px; width:80%; max-width:400px; border-radius:5px; border:none; background: rgba(255,255,255,0.2); color:#fff;}
+  .reviews {display:flex; flex-direction:column; align-items:center;}
+  .review {background: rgba(0,0,0,0.3); padding:20px; border-radius:15px; margin:10px 0; max-width:600px; box-shadow: 0 0 30px #00c3ff; transition: transform 0.3s;}
+  .review:hover {transform: translateY(-5px); box-shadow: 0 0 50px #00ffff;}
+  .contact-form input, .contact-form textarea {width:80%; max-width:400px; margin:10px 0; padding:10px; border-radius:5px; border:none; background: rgba(255,255,255,0.2); color:#fff;}
+  .contact-form button {padding:10px 20px; border:none; border-radius:5px; background: linear-gradient(45deg, #3399ff, #0047ab); color:#fff; font-weight:bold; cursor:pointer; transition:0.3s;}
+  .contact-form button:hover {background: linear-gradient(45deg, #66b2ff, #0073e6); transform: scale(1.05); box-shadow: 0 0 15px #00c3ff;}
+  .discord-icon {position:absolute; top:120px; right:30px; width:50px; cursor:pointer; transition:0.3s;} 
+  .discord-icon:hover {transform: scale(1.2);}
+  .snowflake {position: fixed; top: -10px; color: #00c3ff; font-size: 1em; z-index: 9999; pointer-events:none; user-select:none; animation: fall linear infinite;}
+  @keyframes fall {to {transform: translateY(110vh);}}
+  canvas#bgCanvas {position: fixed; top:0; left:0; width:100%; height:100%; z-index:-2;}
+  table {margin:auto; background: rgba(0,0,128,0.7); padding:20px; border-radius:15px; box-shadow: 0 0 20px #00c3ff;}
+  th, td {padding:10px 20px;}
+  th {background: rgba(0,0,180,0.8);}
+  td {background: rgba(0,0,180,0.5);}
+  .submit-review-btn {margin-top:20px; padding:10px 15px; border:none; border-radius:5px; background: #00c3ff; color:#fff; font-weight:bold; cursor:pointer; transition:0.3s;}
+  .submit-review-btn:hover {background:#33d6ff; box-shadow:0 0 15px #00ffff;}
+</style>
+</head>
+<body>
+<canvas id="bgCanvas"></canvas>
+<header>
+  <nav>
+    <button onclick="scrollToSection('home')">Home</button>
+    <button onclick="scrollToSection('products')">Products</button>
+    <button onclick="scrollToSection('prices')">Prices</button>
+    <button onclick="scrollToSection('reviews')">Reviews</button>
+    <button onclick="scrollToSection('support')">Support</button>
+  </nav>
+</header>
+<section id="home">
+  <h1>Welcome to Chance's Shop</h1>
+  <p>Chance's Shop is your ultimate destination for high-quality, trendy products. We offer a wide variety of gadgets and accessories carefully selected for style and functionality. Our commitment to excellence ensures every purchase is a delightful experience. Explore our products that combine innovation and design, all while enjoying seamless payment options. Scroll down to our <span style="color:#00ffe6; font-weight:bold; cursor:pointer;" onclick="scrollToSection('products')">Products</span> section and start shopping today!</p>
+  <div class="info-box">
+    <p>Customers: 1,234+</p>
+    <p>Rating: ⭐⭐⭐⭐☆</p>
+    <p>Since: 2025</p>
+  </div>
+  <img src="https://cdn-icons-png.flaticon.com/512/2111/2111370.png" class="discord-icon" onclick="window.open('https://discord.gg/DCUxYZQMpW','_blank')">
+</section>
+<section id="products">
+  <h1>Products</h1>
+  <input type="text" id="search" class="search-bar" placeholder="Search products..." onkeyup="filterProducts()">
+  <div class="product-gallery" id="productGallery">
+    <div class="product" data-name="Livery Widget">
+      <img src="https://via.placeholder.com/200x150.png?text=Livery+Widget">
+      <h3>Livery Widget</h3>
+      <button onclick="buyProduct('paypal', 'livery-widget')">Buy via PayPal</button>
+      <button onclick="buyProduct('cashapp', 'livery-widget')">Buy via CashApp</button>
+    </div>
+    <div class="product" data-name="Uniform Widget">
+      <img src="https://via.placeholder.com/200x150.png?text=Uniform+Widget">
+      <h3>Uniform Widget</h3>
+      <button onclick="buyProduct('paypal', 'uniform-widget')">Buy via PayPal</button>
+      <button onclick="buyProduct('cashapp', 'uniform-widget')">Buy via CashApp</button>
+    </div>
+    <div class="product" data-name="GFX Widget">
+      <img src="https://via.placeholder.com/200x150.png?text=GFX+Widget">
+      <h3>GFX Widget</
